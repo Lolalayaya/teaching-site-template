@@ -1,6 +1,7 @@
 import { readSelection, writeSelection, clearSelection, classCode } from './classSelection.js';
 import { CLASS_PASSWORDS, TEACHER_PASSWORD, GATE_SESSION_VERSION } from './classPasswords.js';
 import { TAUGHT_CLASSES } from './classOptions.js';
+import { CLASS_PASSWORD } from '../../site.config.mjs';
 
 // 必須跟 BaseLayout.astro 裡 <head> 那段 is:inline 的檢查用同一把 key，
 // 否則畫面一開始會先閃一下沒鎖定的內容。
@@ -79,9 +80,12 @@ export function lock() {
 }
 
 // 回傳 'teacher'、'class' 或 null（密碼錯誤）。
+// 沒開班級密碼（site.config.mjs 的 CLASS_PASSWORD 是 false）時，選好班級、
+// 密碼欄留空就能進站；密碼欄有填的話只會當作老師密碼來檢查。
 export function checkPassword(grade, cls, password) {
   if (password && password === TEACHER_PASSWORD) return 'teacher';
   if (!grade || !cls) return null;
+  if (!CLASS_PASSWORD) return password ? null : 'class';
   const code = classCode({ grade, cls });
   if (password && CLASS_PASSWORDS[code] && password === CLASS_PASSWORDS[code]) return 'class';
   return null;
@@ -146,7 +150,21 @@ export function initSiteGate() {
       unlockAsClass(grade, cls);
       window.location.reload();
     } else {
+      error.textContent = !CLASS_PASSWORD
+        ? password
+          ? '老師密碼不對，請再試一次。'
+          : '請先選擇年級和班級。'
+        : '密碼不對，請確認班級或再跟老師確認一次密碼。';
       error.hidden = false;
     }
+  });
+
+  // 沒開班級密碼時，密碼欄預設藏起來，老師按「老師登入」才顯示。
+  const teacherBtn = gate.querySelector('[data-teacher-login-btn]');
+  const passwordField = gate.querySelector('[data-gate-password-field]');
+  teacherBtn?.addEventListener('click', () => {
+    passwordField.hidden = false;
+    teacherBtn.hidden = true;
+    passwordInput?.focus();
   });
 }

@@ -26,6 +26,12 @@ export const GITHUB = {
   branch: 'main',
 };
 
+// 學生進站要不要輸入班級密碼。
+// false（預設）：學生只要選年級和班級就能進站，網站一樣會依班級顯示內容。
+// true：學生還要輸入班級密碼，密碼規則與每週密語在 src/scripts/classPasswords.js。
+// 不管開不開，老師都是用老師密碼（也在 classPasswords.js）進入老師模式和後台。
+export const CLASS_PASSWORD = false;
+
 // 這學期實際任教的班級：key 是年級，value 是班號（兩位數字串）。
 // 會用在進站選班級、班級密碼、後台的班級勾選。
 export const TAUGHT_CLASSES = {

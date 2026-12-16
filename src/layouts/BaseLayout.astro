@@ -3,7 +3,7 @@ import Nav from '../components/Nav.astro';
 import '../styles/global.css';
 import { GRADES } from '../scripts/classOptions.js';
 import { GATE_SESSION_VERSION } from '../scripts/classPasswords.js';
-import { SITE } from '../../site.config.mjs';
+import { SITE, CLASS_PASSWORD } from '../../site.config.mjs';
 
 interface Props {
   title: string;
@@ -76,7 +76,9 @@ const skipGate = Astro.url.pathname.includes('/admin');
         <section data-site-gate class="site-gate">
           <h1>請先選擇班級</h1>
           <p>
-            從下拉式選單中找到你的年級與班級，並輸入班級密碼才能進入網站。
+            {CLASS_PASSWORD
+              ? '從下拉式選單中找到你的年級與班級，並輸入班級密碼才能進入網站。'
+              : '從下拉式選單中找到你的年級與班級，就能進入網站。'}
           </p>
           <form class="class-picker" data-gate-form>
             <label>
@@ -92,15 +94,18 @@ const skipGate = Astro.url.pathname.includes('/admin');
                 <option value="" disabled selected>請先選年級</option>
               </select>
             </label>
-            <label>
-              密碼
+            <label data-gate-password-field hidden={!CLASS_PASSWORD}>
+              {CLASS_PASSWORD ? '密碼' : '老師密碼'}
               <span class="password-field">
-                <input type="password" name="password" data-gate-password autocomplete="off" required />
+                <input type="password" name="password" data-gate-password autocomplete="off" required={CLASS_PASSWORD} />
                 <button type="button" class="password-toggle" data-toggle-password></button>
               </span>
             </label>
             <button type="submit">進入網站</button>
           </form>
+          {!CLASS_PASSWORD && (
+            <button type="button" class="gate-teacher-link" data-teacher-login-btn>老師登入</button>
+          )}
           <p data-gate-error hidden class="site-gate-error">密碼不對，請確認班級或再跟老師確認一次密碼。</p>
         </section>
 
@@ -149,5 +154,26 @@ const skipGate = Astro.url.pathname.includes('/admin');
 
   .site-gate-error {
     color: var(--color-wrong);
+  }
+
+  /* label 本身有 display:flex，hidden 屬性要明確蓋過 */
+  .class-picker [hidden] {
+    display: none;
+  }
+
+  .gate-teacher-link {
+    align-self: flex-start;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .gate-teacher-link:hover {
+    color: var(--color-ink);
   }
 </style>
