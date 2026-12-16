@@ -1,0 +1,153 @@
+---
+import Nav from '../components/Nav.astro';
+import '../styles/global.css';
+import { GRADES } from '../scripts/classOptions.js';
+import { GATE_SESSION_VERSION } from '../scripts/classPasswords.js';
+import { SITE } from '../../site.config.mjs';
+
+interface Props {
+  title: string;
+  description?: string;
+  // 不讓搜尋引擎收錄這一頁（學生作品、老師後台）。不要改用 robots.txt 擋，
+  // Google 建議用 noindex：robots.txt 擋住的頁面仍可能因為別處的連結被收錄。
+  noindex?: boolean;
+}
+
+const { title, description = `${SITE.name} · ${SITE.description}`, noindex = false } = Astro.props;
+
+// /admin 有自己的密碼門（見 src/pages/admin/index.astro），不需要再套一層全站門。
+const skipGate = Astro.url.pathname.includes('/admin');
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <title>{title} | {SITE.name}</title>
+    <script is:inline define:vars={{ gateSessionVersion: GATE_SESSION_VERSION }}>
+      (function () {
+        try {
+          var saved = localStorage.getItem('teaching-site:theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+      // 跟 src/scripts/siteGate.js 的 UNLOCK_KEY／過期邏輯要保持一致，
+      // 這裡先同步設定 data-gate-state，避免解鎖後每次重新整理都閃一下鎖定畫面。
+      // 學生的班級解鎖超過一小時、或版本號跟 classPasswords.js 的
+      // GATE_SESSION_VERSION 對不上(老師用來一次踢掉所有班級)都算過期，
+      // 老師模式不受影響。gateSessionVersion 是用 define:vars 從 frontmatter
+      // 傳進來的，這樣才不用在這裡另外複製一份數字。
+      (function () {
+        try {
+          var unlock = JSON.parse(localStorage.getItem('teaching-site:unlock') || 'null');
+          var ONE_HOUR = 60 * 60 * 1000;
+          var classInvalid =
+            unlock &&
+            unlock.mode === 'class' &&
+            ((!unlock.unlockedAt || Date.now() - unlock.unlockedAt > ONE_HOUR) ||
+              unlock.gateVersion !== gateSessionVersion);
+          if (unlock && ((unlock.mode === 'class' && !classInvalid) || unlock.mode === 'teacher')) {
+            document.documentElement.setAttribute('data-gate-state', 'unlocked');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    {skipGate ? (
+      <Fragment>
+        <Nav />
+        <main>
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <p>{SITE.name} · {SITE.footer}</p>
+        </footer>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <section data-site-gate class="site-gate">
+          <h1>請先選擇班級</h1>
+          <p>
+            從下拉式選單中找到你的年級與班級，並輸入班級密碼才能進入網站。
+          </p>
+          <form class="class-picker" data-gate-form>
+            <label>
+              年級
+              <select name="grade" data-gate-grade>
+                <option value="" disabled selected>請選擇</option>
+                {GRADES.map((g) => <option value={g}>{g} 年級</option>)}
+              </select>
+            </label>
+            <label>
+              班級
+              <select name="cls" data-gate-class disabled>
+                <option value="" disabled selected>請先選年級</option>
+              </select>
+            </label>
+            <label>
+              密碼
+              <span class="password-field">
+                <input type="password" name="password" data-gate-password autocomplete="off" required />
+                <button type="button" class="password-toggle" data-toggle-password></button>
+              </span>
+            </label>
+            <button type="submit">進入網站</button>
+          </form>
+          <p data-gate-error hidden class="site-gate-error">密碼不對，請確認班級或再跟老師確認一次密碼。</p>
+        </section>
+
+        <div data-site-shell>
+          <Nav />
+          <main>
+            <slot />
+          </main>
+          <footer class="site-footer">
+            <p>{SITE.name} · {SITE.footer}</p>
+          </footer>
+        </div>
+
+        <script>
+          import { initSiteGate } from '../scripts/siteGate.js';
+          import { initPasswordToggles } from '../scripts/passwordToggle.js';
+          initSiteGate();
+          initPasswordToggles();
+        </script>
+      </Fragment>
+    )}
+    <script>
+      import { markExternalLinks } from '../scripts/externalLinks.js';
+      markExternalLinks();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  [data-site-gate] {
+    display: none;
+  }
+
+  :root:not([data-gate-state='unlocked']) [data-site-shell] {
+    display: none;
+  }
+
+  :root:not([data-gate-state='unlocked']) [data-site-gate] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 32rem;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .site-gate-error {
+    color: var(--color-wrong);
+  }
+</style>

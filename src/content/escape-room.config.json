@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "finalSentenceEn": "Be relaxed, not careless.",
+  "finalMottoZh": "可以輕鬆，不可以隨便",
+  "shiftAmount": "3",
+  "doorHex": "#FFCC4D",
+  "doorHexTolerance": 45,
+  "levels": [
+    {
+      "id": 1,
+      "title": "定位點",
+      "prompt": "摸摸看你面前鍵盤的，感受一下上面凸起的觸感——這是打字時手指定位用的兩個鍵。請分別輸入這兩個按鍵的英文字母（大寫）。如果用摸的摸不出來，仔細觀察底下的中文字，有兩格文字中間有一條短短的線",
+      "type": "letters",
+      "answers": [
+        "f",
+        "j"
+      ],
+      "fragment": "Eh"
+    },
+    {
+      "id": 2,
+      "title": "滑鼠三兄弟",
+      "prompt": "把滑鼠的操作方式跟正確的用途配對起來。",
+      "type": "match",
+      "pairs": [
+        {
+          "left": "單擊（左鍵按一下）",
+          "options": [
+            "叫出選單",
+            "選取",
+            "開啟"
+          ],
+          "answer": "選取"
+        },
+        {
+          "left": "雙擊（左鍵按兩下）",
+          "options": [
+            "開啟",
+            "叫出選單",
+            "選取"
+          ],
+          "answer": "開啟"
+        },
+        {
+          "left": "右鍵",
+          "options": [
+            "選取",
+            "開啟",
+            "叫出選單"
+          ],
+          "answer": "叫出選單"
+        }
+      ],
+      "fragment": " uh"
+    },
+    {
+      "id": 3,
+      "title": "視窗控制鍵",
+      "prompt": "把視窗右上角的按鈕跟功能配對起來。",
+      "type": "match",
+      "pairs": [
+        {
+          "left": "—",
+          "options": [
+            "關閉",
+            "最小化",
+            "最大化／還原"
+          ],
+          "answer": "最小化"
+        },
+        {
+          "left": "□",
+          "options": [
+            "最大化／還原",
+            "關閉",
+            "最小化"
+          ],
+          "answer": "最大化／還原"
+        },
+        {
+          "left": "✕",
+          "options": [
+            "最小化",
+            "最大化／還原",
+            "關閉"
+          ],
+          "answer": "關閉"
+        }
+      ],
+      "fragment": "oda"
+    },
+    {
+      "id": "4-1",
+      "title": "大小寫顛倒",
+      "prompt": "畫面出現一段訊息：「heLlo! greAt tO mEeT yOu!」，請找出哪兩個字母原本應該大寫、卻不小心變成小寫了？（各輸入一個字母）\n\n提示：英文句子首字母要大寫。",
+      "type": "letters",
+      "answers": [
+        "h",
+        "g"
+      ],
+      "fragment": "hg"
+    },
+    {
+      "id": "4-2",
+      "title": "是哪個鍵",
+      "prompt": "這段訊息之所以大小寫顛倒錯亂，是因為不小心按到了哪個鍵？",
+      "type": "choice",
+      "options": [
+        "Caps Lock",
+        "Num Lock",
+        "Shift",
+        "Tab"
+      ],
+      "answer": "Caps Lock",
+      "fragment": ","
+    },
+    {
+      "id": "4-3",
+      "title": "重打一次",
+      "prompt": "請把這段訊息修正成正確的大小寫後重新輸入一次：heLlo! greAt tO mEeT yOu!（大小寫需完全正確，標點符號與空格不用在意）\n\n提示：除了剛剛輸入的大寫字母之外，其他都是小寫，且第一個字是哈囉。",
+      "type": "text-nopunct-casesensitive",
+      "answer": "Hello Great to meet you",
+      "fragment": " qrw "
+    },
+    {
+      "id": 5,
+      "title": "中英文切換",
+      "prompt": "螢幕右下角顯示目前是英文輸入模式，但你想打注音，請問要按哪個鍵切回中文？（請選取兩個選項）",
+      "type": "choice-multi",
+      "options": [
+        "Alt+Tab",
+        "Ctrl+Shift",
+        "Win+.",
+        "Shift"
+      ],
+      "answers": [
+        "Shift",
+        "Ctrl+Shift"
+      ],
+      "fragment": "fd"
+    },
+    {
+      "id": 6,
+      "title": "快捷鍵急救包",
+      "prompt": "把下面的情境跟正確的快捷鍵配對起來。",
+      "type": "match",
+      "pairs": [
+        {
+          "left": "貼上剛剛複製的內容",
+          "options": [
+            "Ctrl+X",
+            "Ctrl+V",
+            "Ctrl+C",
+            "Ctrl+Z"
+          ],
+          "answer": "Ctrl+V"
+        },
+        {
+          "left": "剪下選取的文字",
+          "options": [
+            "Ctrl+C",
+            "Ctrl+Z",
+            "Ctrl+X",
+            "Ctrl+V"
+          ],
+          "answer": "Ctrl+X"
+        },
+        {
+          "left": "復原剛剛的失誤",
+          "options": [
+            "Ctrl+V",
+            "Ctrl+Z",
+            "Ctrl+C",
+            "Ctrl+X"
+          ],
+          "answer": "Ctrl+Z"
+        },
+        {
+          "left": "複製選取的文字",
+          "options": [
+            "Ctrl+Z",
+            "Ctrl+X",
+            "Ctrl+C",
+            "Ctrl+V"
+          ],
+          "answer": "Ctrl+C"
+        }
+      ],
+      "fragment": "uhoh"
+    },
+    {
+      "id": 7,
+      "title": "副檔名配對",
+      "prompt": "檔名「hw.docx／pic.jpg／muse.mp3／vir.exe」，請選出唯一的音樂檔。",
+      "type": "choice",
+      "options": [
+        "hw.docx",
+        "pic.jpg",
+        "muse.mp3",
+        "vir.exe"
+      ],
+      "answer": "muse.mp3",
+      "fragment": "v"
+    },
+    {
+      "id": "8-1",
+      "title": "二進位轉換",
+      "prompt": "二進位轉十進位的方法：把8個位置由左到右對應的數值分別是128、64、32、16、8、4、2、1，只要把「數字是1」的位置對應的數值加起來就是答案。\n\n舉例來說，00001010 這個二進位數字，只有第4位（對應8）跟第2位（對應2）是1，其他都是0，所以答案是 8+2=10。\n\n位值對照法就是把二進位數字的每一個位，直接對齊寫在對應的位值下面（如下表），這樣就能一眼看出哪些位置是1、該加哪些數字。\n\n請用同樣的方法，把二進位數字 01110110 換算成十進位。（請輸入最終解答數字）",
+      "type": "number",
+      "answer": "118",
+      "referenceTable": "bitvalues",
+      "bitvalueExample": "00001010"
+    },
+    {
+      "id": "8-2",
+      "title": "ASCII對照",
+      "prompt": "對照下面的ASCII表，找出十進位 118 對應的英文字母（答案請輸入小寫字母）。",
+      "type": "text-exact-strict",
+      "answer": "v",
+      "fragment": "v",
+      "referenceTable": "ascii"
+    },
+    {
+      "id": 9,
+      "title": "摩斯密碼",
+      "prompt": "對照下面的摩斯密碼表，解出下面這段訊息代表的英文單字（每個框框是一個字母）。",
+      "morseMessage": ". -. -..",
+      "type": "text",
+      "answer": "end",
+      "fragment": ".",
+      "referenceTable": "morse"
+    },
+    {
+      "id": "10-1",
+      "title": "老師的生日",
+      "prompt": "老師的生日藏在文人筆下的『桃月』與『桐月』之月份——想想看這是幾月？（請輸入一個數字）",
+      "type": "number",
+      "answer": "3"
+    },
+    {
+      "id": "10-2",
+      "title": "凱薩加密解密",
+      "prompt": "同學們剛剛輸入的內容為「凱薩加密」後的密文。\n\n把每個字母都往後移動固定的格數，就會變成密文，這個「固定的格數」就是位移量，也就是剛剛從老師生日線索得到的數字3。\n\n解密時只要反過來，把密文裡的每個字母都往前移3格就可以了（大小寫保持原樣，只換字母，標點符號跟空格都不用動）。\n\n舉例來說：密文裡的「E」，在字母順序中排在第5個，往前移3格會變成第2個，也就是「B」。\n\n此外因為字母表是循環的，如果往前／往後移超過 A 或 Z，要繞回另一端（例如 A 往前移 3 位會繞到 X）。\n\n請對照下面的字母順序表，把上面收集到的密文每個字母都往前移3格，輸入解密後的完整句子（標點、空格、大小寫都要一模一樣）。",
+      "type": "text-exact-strict",
+      "answer": "Be relaxed, not careless.",
+      "referenceTable": "alphabet"
+    },
+    {
+      "id": 11,
+      "title": "最後一道鎖",
+      "prompt": "電腦教室大門的最後一道鎖，需要這個表情符號 ✋ 的顏色。請點選輸入框旁邊的色塊，打開瀏覽器內建的顏色選取器，選擇裡面的滴管工具，直接吸取上面這個 ✋ 的顏色，查出它的 Hex 色碼後輸入解鎖大門。",
+      "type": "hex-color"
+    }
+  ]
+}
