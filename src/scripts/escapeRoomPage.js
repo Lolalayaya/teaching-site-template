@@ -263,7 +263,7 @@ function revealDoor() {
 
   // A brief rattle — like the lock struggling — before the big swing, so the
   // door doesn't just glide open flatly. This is the one page on the site
-  // allowed this kind of theatrical build-up (see design.md's delight budget).
+  // allowed this kind of theatrical build-up (see design.md 的「元件」).
   doorScreen.classList.add('rattling');
   setTimeout(() => {
     doorScreen.classList.remove('rattling');

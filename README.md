@@ -11,6 +11,8 @@
 - **學生作品、課堂規則、評分標準**頁面。
 - **老師後台**：在網頁上填表就能新增講義，不用碰任何程式碼。
 - **密室逃脫範例**：一個闖關小遊戲，可以直接拿來用。
+- **5 組配色**可以選，每組都有淺色和深色模式。
+- **可以請 AI 幫忙**：附上現成的提示詞，貼到 ChatGPT、Gemini 或 Claude 就能幫你改設定、把 Word 教材變成講義。
 
 ## 畫面預覽
 
@@ -19,8 +21,8 @@
 | ![進站選班級](docs/screenshots/gate.png) | ![首頁](docs/screenshots/home.png) |
 | **講義頁** | **老師後台：填表新增講義** |
 | ![講義頁](docs/screenshots/lecture.png) | ![老師後台](docs/screenshots/admin.png) |
-| **密室逃脫範例** | |
-| ![密室逃脫](docs/screenshots/escape-room.png) | |
+| **密室逃脫範例** | **5 組配色（上淺色、下深色）** |
+| ![密室逃脫](docs/screenshots/escape-room.png) | ![配色](docs/screenshots/themes.png) |
 
 ---
 
@@ -43,6 +45,8 @@
 | 部署 | 存檔之後，GitHub 自動把網站更新上線 | 存檔後自動「發布」，要等幾分鐘 |
 
 每一步最後都有一行 **✅ 做完你會看到**，看到一樣的畫面，就代表這一步做對了。
+
+**卡住了？** 可以把畫面截圖給 AI 看，請它告訴你下一步要按哪裡，見[第五部分：請 AI 幫忙](#第五部分選用請-ai-幫忙)。
 
 ---
 
@@ -107,6 +111,7 @@
 | `footer: '僅供本班學生課程學習使用',` | 每頁最下面的文字 | 可以不改 |
 | `owner: 'your-github-account',` | 步驟 1 的 Username | `owner: 'wang-teacher',` |
 | `repo: 'teaching-site',` | 步驟 2 的 Repository name，**大小寫要完全一樣** | `repo: 'my-class',` |
+| `export const THEME = 'ocean';` | 網站配色，從 `ocean`（海洋藍）、`forest`（森林綠）、`sakura`（櫻花粉）、`sunny`（暖陽橘）、`kraft`（牛皮紙）選一個，樣子見上面「畫面預覽」 | `export const THEME = 'forest';` |
 
 同一個檔案往下捲，接著改**任教班級**，找到這一段：
 
@@ -129,6 +134,8 @@ export const TAUGHT_CLASSES = {
 ```
 
 全部改完，照上面的方法按 **Commit changes** 存檔。
+
+> 怕改錯的話，可以請 AI 幫你改好整份檔案再貼回來，見[第五部分的「改網站設定」](#提示詞改網站設定)。
 
 ### 步驟 5：設定老師密碼
 
@@ -292,6 +299,88 @@ export const TAUGHT_CLASSES = {
 
 ---
 
+## 第五部分（選用）：請 AI 幫忙
+
+不用安裝任何東西。打開 [ChatGPT](https://chatgpt.com)、[Gemini](https://gemini.google.com) 或 [Claude](https://claude.ai) 的網頁，把下面的提示詞複製貼上，把「（　）」換成你的資料，再送出就好。
+
+AI 偶爾會出錯：貼回網站前先看一眼，存檔後到網站確認一下。**不要把學生個資、成績貼給 AI。**
+
+### 提示詞：卡住了
+
+先截一張目前畫面的圖（Windows 按 `Win`＋`Shift`＋`S`，Mac 按 `Cmd`＋`Shift`＋`4`），跟下面的文字一起送出。
+
+```text
+我是老師，不太懂電腦。我正在照這份說明架設課程網站：
+https://github.com/Lolalayaya/teaching-site-template
+我做到（第幾部分、步驟幾），卡住了。附上的圖是我現在的畫面。
+請用簡單的話告訴我下一步要按哪裡，一次說一步就好。
+```
+
+### 提示詞：改網站設定
+
+1. 在你的 repo 打開 `site.config.mjs`，按檔案內容右上角的 **複製圖示**（Copy raw file），整份檔案就複製起來了。
+2. 把下面的提示詞貼給 AI，最後面貼上剛剛複製的檔案。
+3. AI 給你改好的檔案後，按它旁邊的複製按鈕。回到 GitHub 按鉛筆 ✏️，用 `Ctrl`＋`A` 全選、`Ctrl`＋`V` 貼上，再照步驟 4 存檔。
+
+```text
+我在用一個課程網站模板。下面是網站的設定檔 site.config.mjs。
+請依照我的資料修改，給我修改後的完整檔案（放在程式碼區塊裡），我會整份貼回去。
+規則：只改引號裡的文字、THEME 和班級清單，註解和符號都保留；班號一律寫兩位數，例如 '05'。
+
+我的資料：
+- 網站名稱：（例如 王老師的數學課）
+- 一句話介紹：（例如 國中數學課程教材網站）
+- GitHub Username：（　）
+- repo 名稱：（　）
+- 這學期教的年級和班級：（例如 7 年級 1～4 班、9 年級 2 班）
+- 配色：（ocean 海洋藍／forest 森林綠／sakura 櫻花粉／sunny 暖陽橘／kraft 牛皮紙，選一個）
+
+設定檔：
+（把複製的檔案貼在這裡）
+```
+
+### 提示詞：把 Word 教材變成講義
+
+把 Word、PDF 或簡報裡的文字複製起來，跟下面的提示詞一起送出。AI 給你結果後，複製貼到後台「新增講義」的 **內文** 欄位，看下方的即時預覽確認排版，再照第三部分填其他欄位。
+
+```text
+請把下面的教材整理成課程網站的講義內文，用 Markdown 格式，放在程式碼區塊裡讓我複製。
+規則：
+- 不要寫最上面的大標題，網站會自動加。
+- 第一段是「## 學習目標」，用 - 條列 2～4 點。
+- 其他段落用「## 一、○○」「## 二、○○」當標題。
+- 重點用 **粗體**，操作步驟用 1. 2. 3. 數字清單。
+- 學生要照抄的句子寫成：<span class="example-quote"><span class="example-label">例句</span>要抄的句子</span>
+- 如果有學生姓名、成績或考試答案，請拿掉，並在最後告訴我拿掉了什麼。
+
+教材：
+（把教材文字貼在這裡）
+```
+
+### 提示詞：改寫課堂規則或評分標準
+
+課堂規則在 `src/pages/rules.md`，評分標準在 `src/pages/grades.md`，目前都是示範內容。照「改網站設定」的方法複製檔案、貼給 AI、再貼回去存檔。
+
+```text
+下面是我課程網站的「課堂規則」頁面檔案（Markdown 格式）。
+請把內容換成我的規則，給我修改後的完整檔案（放在程式碼區塊裡），我會整份貼回去。
+規則：最上面兩條 --- 之間的三行不要改；其他照原本的格式（## 標題、數字清單、**粗體**）。
+
+我的規則：
+（條列或寫一段話都可以）
+
+檔案：
+（把複製的檔案貼在這裡）
+```
+
+改評分標準時，把第一行的「課堂規則」換成「評分標準」。評分標準只寫規則，**不要放學生的個別成績**。
+
+### 會用 AI 程式助手的話
+
+如果你會用 [Claude Code](https://claude.com/claude-code)、Cursor、Codex 這類會直接改檔案的 AI 程式助手，打開這個專案後直接用中文說「幫我設定網站」或「把這份 Word 變成第三週的講義」就可以。專案裡的 `AGENTS.md` 會告訴 AI 網站怎麼組成、哪些地方不能改壞，`.agents/skills/` 裡有這兩件事的固定流程。
+
+---
+
 ## 常見問題
 
 **網站打開後版面亂掉、只有文字沒有顏色，或顯示 404**
@@ -326,4 +415,5 @@ Token 過期或貼錯了，照第二部分重新申請一組貼上。
 - 課堂規則 `src/pages/rules.md`、評分標準 `src/pages/grades.md`，目前是示範內容。
 - 搜尋引擎：講義、規則、評分頁列入 `sitemap-index.xml`；學生作品、後台、互動任務、未公開講義有 `noindex`。新增 noindex 頁面時，網址開頭也要加進 `astro.config.mjs` 的 `NOINDEX_PATHS`。
 - 本機開發需要 Node.js 22 以上：`npm install`、`npm run dev`（http://localhost:4321）、`npm run build`。
-- 想新增功能（例如新的互動任務），可以用 [Claude Code](https://claude.com/claude-code) 之類的 AI 程式助手，用中文描述需求。`CLAUDE.md` 和 `design.md`（設計規範）會讓 AI 照著現有架構和風格修改。
+- 配色在 `src/styles/themes.mjs`，用 `site.config.mjs` 的 `THEME` 選；想自訂就照檔案開頭的說明新增一組。
+- 給 AI 程式助手的專案說明在 `AGENTS.md`（`CLAUDE.md` 會引用它），設計規範在 `design.md`，固定流程在 `.agents/skills/`。

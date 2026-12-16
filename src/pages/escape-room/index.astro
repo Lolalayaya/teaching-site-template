@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import ThemeStyle from '../../components/ThemeStyle.astro';
 import config from '../../content/escape-room.config.json';
 
 const STEPS = config.levels;
@@ -31,6 +32,7 @@ const ALPHABET_ROWS = Array.from({ length: 26 }, (_, i) => ({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <ThemeStyle />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>電腦教室 · 密室逃脫</title>
   </head>
@@ -677,8 +679,8 @@ const ALPHABET_ROWS = Array.from({ length: 26 }, (_, i) => ({
   }
 
   /* Page-scoped easing exception: this is the one page on the site allowed
-     a bounce curve (see design.md's "delight budget" carve-out for rare,
-     first-time, celebration moments) — deliberately not added to tokens.css. */
+     a bounce curve (see design.md 的「元件」: the escape-room celebration is the one
+     exception) — deliberately not added to global.css. */
   .stage {
     --escape-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);

@@ -1,5 +1,6 @@
 ---
 import Nav from '../components/Nav.astro';
+import ThemeStyle from '../components/ThemeStyle.astro';
 import '../styles/global.css';
 import { GRADES } from '../scripts/classOptions.js';
 import { GATE_SESSION_VERSION } from '../scripts/classPasswords.js';
@@ -27,6 +28,7 @@ const skipGate = Astro.url.pathname.includes('/admin');
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+    <ThemeStyle />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <title>{title} | {SITE.name}</title>
     <script is:inline define:vars={{ gateSessionVersion: GATE_SESSION_VERSION }}>

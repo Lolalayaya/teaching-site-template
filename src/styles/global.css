@@ -1,23 +1,12 @@
-/* Hallmark · genre: modern-minimal · theme: custom (Kraft + Mulberry) · design-system: design.md */
+/* 版面與元件樣式。配色在 src/styles/themes.mjs，用 site.config.mjs 的 THEME 選。 */
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap");
 
+/* 配色（--color-paper、--color-accent 等）不寫在這裡：由 site.config.mjs 的
+   THEME 選一組 src/styles/themes.mjs 裡的配色，BaseLayout 會把它放進 <head>。
+   這裡只放跟配色無關、或每組配色共用的設定。 */
 :root {
   color-scheme: light dark;
-  --color-paper: oklch(87% 0.05 75); /* Deep Kraft #E3CFA8 */
-  --color-paper-2: oklch(85% 0.048 75);
-  --color-ink: oklch(20% 0.012 335);
   --color-muted: color-mix(in oklch, var(--color-ink) 60%, var(--color-paper) 40%);
-  --color-border: oklch(78% 0.05 75);
-
-  --color-accent: oklch(33% 0.11 335); /* Mulberry #6B245F */
-  --color-accent-hover: oklch(26% 0.11 335);
-  --color-accent-tint: oklch(91% 0.04 335);
-  /* Text-accent doubles as the fill colour in light mode — Mulberry is dark
-     enough to hold both roles. Dark mode can't do this (see below), so this
-     pair exists to let both modes share one set of usage sites. */
-  --color-accent-fill: var(--color-accent);
-  --color-accent-fill-hover: var(--color-accent-hover);
-  --color-on-accent-fill: var(--color-paper);
 
   --color-correct: #15803d;
   --color-correct-bg: #f0fdf4;
@@ -28,35 +17,14 @@
   --radius-card: 10px;
   --radius-pill: 999px;
   --radius-input: 8px;
-  --shadow-card: 0 1px 2px oklch(20% 0.012 335 / 0.08), 0 4px 12px oklch(20% 0.012 335 / 0.1);
+  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.08), 0 4px 12px rgba(20, 20, 30, 0.1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Three-state theme: bare :root above is the light default. prefers-color-scheme
-   switches system dark, but yields to an explicit choice via data-theme (set by
-   the toggle in Nav.astro). :root[data-theme="dark"] below always wins, so the
-   toggle works regardless of system setting in either direction. */
+/* 深色模式共用的對錯顏色與陰影。三種狀態：沒按過切換按鈕就跟系統；
+   按過就以 html 上的 data-theme 為準（見 src/scripts/theme.js）。 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Radix Colors Sand-dark (neutral, barely-warm) + Plum-dark (accent) —
-       a true dark neutral rather than a low-lightness version of the kraft
-       hue, which read as muddy coffee-brown instead of a considered dark UI. */
-    --color-paper: #1e1a16; /* Radix sand-2 (#191918) nudged slightly warm */
-    --color-paper-2: #2a2a28; /* sand-4 — elevated surfaces go lighter in dark mode */
-    --color-ink: #eeeeec; /* sand-12 */
-    --color-border: #494844; /* sand-7 */
-
-    --color-accent: #e796f3; /* Radix plum-11 — required for AA text contrast; do not deepen */
-    --color-accent-hover: #f4d4f4; /* plum-12 */
-    --color-accent-tint: #451d47; /* plum-4 */
-    /* Large filled surfaces (buttons, the price-tag label) don't carry the
-       same AA-for-small-text constraint as inline links/titles — plum-11 as
-       a fill reads pale/childish. plum-7 fill + ink text: 6.6:1, comfortably
-       AA, and reads more considered than the flat pale-pink wash. */
-    --color-accent-fill: #734079; /* plum-7 */
-    --color-accent-fill-hover: #92549c; /* plum-8 */
-    --color-on-accent-fill: var(--color-ink);
-
     --color-correct: #4ade80;
     --color-correct-bg: #052e1a;
     --color-wrong: #f87171;
@@ -66,18 +34,6 @@
 }
 
 :root[data-theme="dark"] {
-  --color-paper: #1e1a16;
-  --color-paper-2: #2a2a28;
-  --color-ink: #eeeeec;
-  --color-border: #494844;
-
-  --color-accent: #e796f3;
-  --color-accent-hover: #f4d4f4;
-  --color-accent-tint: #451d47;
-  --color-accent-fill: #734079;
-  --color-accent-fill-hover: #92549c;
-  --color-on-accent-fill: var(--color-ink);
-
   --color-correct: #4ade80;
   --color-correct-bg: #052e1a;
   --color-wrong: #f87171;
@@ -306,7 +262,7 @@ main {
 }
 
 /* 本堂課 / 今日重點 — the accent marks this block via border + the price-tag
-   label only. The surface itself stays in the neutral kraft family (paper-2,
+   label only. The surface itself stays in the theme's neutral paper family (paper-2,
    one step deeper than the page) so it reads as "the same paper, emphasised"
    rather than a differently-hued sticker dropped on top. */
 .current-focus {

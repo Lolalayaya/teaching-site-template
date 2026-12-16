@@ -1,0 +1,7 @@
+---
+// 把 site.config.mjs 選的配色放進 <head>。每個有自己 <html> 的頁面都要放一個。
+import { THEME } from '../../site.config.mjs';
+import { themeCss } from '../styles/themes.mjs';
+---
+
+<style is:inline set:html={themeCss(THEME)}></style>
