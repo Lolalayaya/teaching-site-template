@@ -30,6 +30,8 @@ jobs:
 
   deploy:
     needs: build
+    # 模板 repo 本身沒有開 GitHub Pages，跳過部署；用模板建立的 repo 名稱不同，會正常部署。
+    if: github.repository != 'Lolalayaya/teaching-site-template'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -10,17 +10,8 @@ export function arabicToChineseWeek(n) {
   return `${CHINESE_DIGITS[tens]}十${ones === 0 ? '' : CHINESE_DIGITS[ones]}`;
 }
 
-export function nextUnitNumber(existingTitles) {
-  const nums = existingTitles
-    .map((t) => /任務檔案\s*(\d{3})/.exec(t || ''))
-    .filter(Boolean)
-    .map((m) => Number(m[1]));
-  return (nums.length ? Math.max(...nums) : 0) + 1;
-}
-
-export function buildUnitTitle({ week, unitNumber, codename, topic, variant }) {
+// 標題開頭的「第○週」會被 weekLabel.js 拆成週次標籤，所以週次一定要用中文數字。
+export function buildLectureTitle({ week, topic, variant }) {
   const weekCn = arabicToChineseWeek(week);
-  const num = String(unitNumber).padStart(3, '0');
-  const suffix = variant === 'recap' ? `〔檔案回顧〕${topic}` : `｜${topic}`;
-  return `第${weekCn}週 任務檔案 ${num}・${codename}${suffix}`;
+  return variant === 'recap' ? `第${weekCn}週〔複習〕${topic}` : `第${weekCn}週 ${topic}`;
 }

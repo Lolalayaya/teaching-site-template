@@ -1,7 +1,7 @@
 import { fetchFile, putFile, deleteFile, listDir, getToken } from './githubApi.js';
 import { parseMarkdownFile, stringifyMarkdownFile } from './frontmatter.js';
 import { renderPreview } from './markdownPreview.js';
-import { buildUnitTitle, nextUnitNumber, arabicToChineseWeek } from './titleAssembly.js';
+import { buildLectureTitle } from './titleAssembly.js';
 import { initEmbedsField } from './embedsField.js';
 import { renderGradeCheckboxes, getSelectedGrades, renderClassGrid, getSelectedClasses } from './classGrid.js';
 import { findCurrentConflicts } from './currentConflicts.js';
@@ -36,11 +36,9 @@ export function initLecturesTab() {
         </div>
         <div>
           <label>週次 <input type="number" min="1" max="30" data-week /></label>
-          <label>單元序號 0XX <input type="number" min="1" max="999" data-unit-number /></label>
-          <label>行動代號 <input type="text" data-codename /></label>
           <label>主題 <input type="text" data-topic /></label>
         </div>
-        <button type="button" data-assemble-title-btn>套用到標題與單元欄位</button>
+        <button type="button" data-assemble-title-btn>套用到標題</button>
       </fieldset>
       <label>標題 <input type="text" data-title required /></label>
       <label>單元（frontmatter 的 unit 欄位） <input type="text" data-unit required placeholder="第一單元 / 第一單元複習" /></label>
@@ -124,15 +122,12 @@ export function initLecturesTab() {
 
   form.querySelector('[data-assemble-title-btn]').addEventListener('click', () => {
     const week = Number(form.querySelector('[data-week]').value);
-    const unitNumber = Number(form.querySelector('[data-unit-number]').value);
-    const codename = form.querySelector('[data-codename]').value.trim();
     const topic = form.querySelector('[data-topic]').value.trim();
-    if (!week || !unitNumber || !codename || !topic) return;
+    if (!week || !topic) return;
     const variant = currentVariant();
-    titleInput.value = buildUnitTitle({ week, unitNumber, codename, topic, variant });
-    unitInput.value = `第${arabicToChineseWeek(unitNumber)}單元${variant === 'recap' ? '複習' : ''}`;
+    titleInput.value = buildLectureTitle({ week, topic, variant });
     if (filenameInput.dataset.userEdited !== 'true' && !editingPath) {
-      filenameInput.value = `unit${String(unitNumber).padStart(2, '0')}-${variant}.md`;
+      filenameInput.value = `week${String(week).padStart(2, '0')}-${variant}.md`;
     }
   });
 
@@ -153,9 +148,6 @@ export function initLecturesTab() {
     currentWarning.hidden = true;
     formHeading.textContent = '新增講義';
     cancelBtn.hidden = true;
-    const nums = cachedItems.map((i) => i.title);
-    const suggested = nextUnitNumber(nums);
-    if (suggested) form.querySelector('[data-unit-number]').value = suggested;
     const maxOrder = cachedItems.reduce((max, i) => Math.max(max, Number(i.order) || 0), 0);
     form.querySelector('[data-order]').value = maxOrder + 1;
   }

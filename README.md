@@ -10,6 +10,16 @@
 - **老師後台**（`/admin`）：直接在網頁上新增、修改講義，不用碰程式碼。
 - **互動任務範例**：一個「密室逃脫」闖關遊戲，題目可以在後台修改。
 
+## 畫面預覽
+
+| 學生進站：選班級、輸入班級密碼 | 首頁：本堂課・今日重點 |
+| --- | --- |
+| ![進站選班級](docs/screenshots/gate.png) | ![首頁](docs/screenshots/home.png) |
+| **講義頁：週次標籤與講義樣式** | **老師後台：在網頁上新增講義** |
+| ![講義頁](docs/screenshots/lecture.png) | ![老師後台](docs/screenshots/admin.png) |
+| **互動任務範例：密室逃脫** | |
+| ![密室逃脫](docs/screenshots/escape-room.png) | |
+
 ## 一、建立你自己的網站（約 15 分鐘）
 
 整個過程都在 GitHub 網頁上完成，不用安裝任何軟體。
