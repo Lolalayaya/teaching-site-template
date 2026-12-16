@@ -13,25 +13,32 @@ export const GATE_SESSION_VERSION = 1;
 // 1 uni・2 bi・3 tri・4 quad・5 quint・6 sex・7 sept・8 oct・9 non・10 dec
 const NUMBER_ROOTS = ['', 'uni', 'bi', 'tri', 'quad', 'quint', 'sex', 'sept', 'oct', 'non', 'dec'];
 
+// 超過 10 的數字：十位數字根＋dec＋個位數字根，例如 11＝decuni、15＝decquint、
+// 20＝bidec、23＝bidectri。1～10 直接查上面的表。
+function numberRoot(n) {
+  if (n <= 10) return NUMBER_ROOTS[n];
+  const tens = Math.floor(n / 10);
+  const ones = n % 10;
+  return (tens > 1 ? NUMBER_ROOTS[tens] : '') + 'dec' + NUMBER_ROOTS[ones];
+}
+
 // 每班固定不變的部分：年級字根 + 班號字根，例如 7 年級 5 班＝sept＋quint＝
 // 'septquint'。這部分規則是公開的（猜得到也沒關係，只求擋住大部分學生），
 // 不需要每學期重新想，看到班級代號當場就能心算出來。
 function classRootCode(grade, cls) {
-  return NUMBER_ROOTS[Number(grade)] + NUMBER_ROOTS[Number(cls)];
+  return numberRoot(Number(grade)) + numberRoot(Number(cls));
 }
 
 // 每週密語：每周變化
-export const WEEKLY_CODE = {
-  7: 'w1',
-  8: 'w1',
-};
+// 所有年級共用同一個；想讓上週的密碼失效，就把它改掉（例如 'w1' → 'w2'）。
+export const WEEKLY_CODE = 'w1';
 
 function buildClassPasswords() {
   const passwords = {};
   for (const grade of Object.keys(TAUGHT_CLASSES)) {
     for (const cls of TAUGHT_CLASSES[grade]) {
       const code = `${grade}${cls}`;
-      passwords[code] = classRootCode(grade, cls) + WEEKLY_CODE[grade];
+      passwords[code] = classRootCode(grade, cls) + WEEKLY_CODE;
     }
   }
   return passwords;

@@ -1,7 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const gradeEnum = z.enum(['7', '8', '9']);
+// 1～6 是國小、7～9 是國中
+const gradeEnum = z.enum(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
 // 民國學年度-學期,例如 115-1(115學年度第一學期)、115-2(115學年度第二學期)
 const semesterEnum = z.string().regex(/^\d{2,3}-[12]$/, '格式須為「學年度-學期」,例如 115-1');
 
