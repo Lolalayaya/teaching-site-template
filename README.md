@@ -1,6 +1,6 @@
 # 教師課程網站模板
 
-給國中小老師用的課程網站模板，用 [Astro](https://astro.build) 製作，免費架在 GitHub Pages 上。
+給國中小老師用的課程網站模板，不限科目，用 [Astro](https://astro.build) 製作，免費架在 GitHub Pages 上。
 
 網站提供這些功能：
 - **課程講義**：每週一篇，可以嵌入 Google 文件、表單、Scratch、Canva。
@@ -19,7 +19,7 @@
    - Repository name 取一個英文名稱，例如 `teaching-site`。這個名稱會出現在網址裡。
    - 選 **Public**。GitHub Pages 的免費方案只能架設公開的 repo。
 3. **修改網站設定**：在你的新 repo 裡打開 `site.config.mjs`，按右上角的鉛筆圖示編輯：
-   - `SITE.name`：網站名稱，例如「王老師的資訊課」。
+   - `SITE.name`：網站名稱，例如「王老師的數學課」。
    - `SITE.description`、`SITE.tagline`、`SITE.footer`：介紹文字。
    - `GITHUB.owner`：你的 GitHub 帳號。
    - `GITHUB.repo`：第 2 步取的 repo 名稱，大小寫要完全一樣。
