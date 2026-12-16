@@ -26,18 +26,23 @@
 
 ## 開始之前
 
-- **請用電腦操作**，手機畫面太小，很多按鈕會找不到。
-- **GitHub 的畫面是英文的**，下面的步驟會寫出每個按鈕的英文字，照著找就好。
-- 第一次架站大約需要 **30 分鐘**，之後每週更新講義只要幾分鐘。
+**準備好這些東西：**
+- 一台電腦（**不要用手機**，畫面太小，很多按鈕會找不到）
+- 一個收得到信的 Email
+- 大約 30 分鐘。之後每週更新講義，只要幾分鐘
+
+**GitHub 的畫面是英文的。** 下面每一步都會寫出要按的英文按鈕，照著找就好。如果畫面跟說明有一點不一樣（GitHub 偶爾會改版），找意思最接近的按鈕即可。
 
 先認識幾個會一直出現的詞：
 
-| 詞 | 意思 |
-| --- | --- |
-| GitHub | 一個免費存放網站檔案的地方，你的網站會架在這裡 |
-| repository（repo） | 你在 GitHub 上的一個「專案資料夾」，網站的所有檔案都放在裡面 |
-| Commit changes | GitHub 的「存檔」按鈕 |
-| 部署 | 存檔之後，GitHub 自動把網站更新上線的過程，大約 1～3 分鐘 |
+| 詞 | 意思 | 可以想成 |
+| --- | --- | --- |
+| GitHub | 免費存放網站檔案、幫你把網站放上網路的服務 | 雲端硬碟＋網站空間 |
+| repository（repo） | 你在 GitHub 上的一個專案，網站的所有檔案都在裡面 | 雲端硬碟裡的一個資料夾 |
+| Commit changes | 把修改存起來 | Word 的「存檔」 |
+| 部署 | 存檔之後，GitHub 自動把網站更新上線 | 存檔後自動「發布」，要等幾分鐘 |
+
+每一步最後都有一行 **✅ 做完你會看到**，看到一樣的畫面，就代表這一步做對了。
 
 ---
 
@@ -45,50 +50,65 @@
 
 ### 步驟 1：註冊 GitHub 帳號
 
-1. 打開 [github.com](https://github.com)，按右上角 **Sign up**。
-2. 依照畫面填 Email、密碼、**Username（帳號名稱）**。
-3. **把 Username 記下來**，例如 `wang-teacher`。它會出現在你的網址裡，後面也會用到。
+1. 打開 [github.com](https://github.com)，按右上角的 **Sign up**。
+2. 依照畫面輸入 Email、密碼、**Username（帳號名稱）**，再完成驗證（可能要解一個小謎題）。
+3. 到信箱收 GitHub 寄來的驗證碼，輸入回網頁。**Email 一定要驗證**，不然後面第二部分會卡住。
+4. **把 Username 抄下來**，例如 `wang-teacher`。它會變成你網址的一部分，後面也會用到。
+
+✅ 做完你會看到：GitHub 的首頁，右上角有你的頭像。
 
 ### 步驟 2：複製這個模板
 
-1. 登入 GitHub 後，回到這個頁面。
-2. 按右上角綠色的 **Use this template** → **Create a new repository**。
-3. **Repository name** 填一個英文名稱，例如 `my-class`。只能用英文、數字和 `-`。**把它記下來**。
-4. 確認選的是 **Public**（公開）。免費架網站只能用公開的 repo。
-5. 按最下面綠色的 **Create repository**。
+1. 確認已經登入 GitHub，再打開這個模板頁面：<https://github.com/Lolalayaya/teaching-site-template>
+2. 在檔案列表上方，按綠色的 **Use this template**，再按 **Create a new repository**。
+3. **Repository name**：取一個英文名稱，例如 `my-class`。
+   - 只能用英文小寫、數字和 `-`，不要用空格或中文。
+   - **把它抄下來**，它也會變成網址的一部分。
+4. **Description**（說明）可以不填。
+5. 確認選的是 **Public**（公開）。⚠️ 選 Private 的話，免費帳號沒辦法架網站。
+6. 其他選項都不用動，按最下面綠色的 **Create repository**。
 
-建好之後，你會在自己的 repo 頁面上，看到很多資料夾和檔案。
+✅ 做完你會看到：一個新頁面，左上角寫著「你的Username / my-class」，下面有很多資料夾和檔案。這就是你的網站資料夾。
 
-> 頁面上方可能出現紅色叉叉或「Some checks were not successful」，**這是正常的**，因為網站功能還沒打開，下一步就會處理。
+> 頁面上可能出現紅色叉叉 ❌ 或「Some checks were not successful」。**這是正常的**，因為網站功能還沒打開，下一步就會處理。
 
 ### 步驟 3：打開網站功能
 
-1. 在你的 repo 頁面上方，按 **Settings**（齒輪圖示）。
-2. 左邊選單往下找，按 **Pages**。
-3. 找到 **Build and deployment** 底下的 **Source**，把下拉選單改成 **GitHub Actions**。
-4. 這樣就好了，不用按其他按鈕。
+1. 在你的 repo 頁面上方的一排選項中，按最右邊的 **⚙ Settings**。
+   - 找不到的話：視窗太窄時，Settings 會收在 **⋯** 選單裡，點開就能看到。
+2. 左邊選單中間有一區叫 **Code and automation**，按裡面的 **Pages**。
+3. 找到 **Build and deployment** 底下的 **Source**，下拉選單預設是「Deploy from a branch」，把它改成 **GitHub Actions**。
+4. 選好就自動存好了，不用按其他按鈕，也不用理會下面跳出來的建議範本。
+
+✅ 做完你會看到：Source 顯示 **GitHub Actions**。
 
 ### 步驟 4：修改網站設定
 
-這一步要修改一個叫 `site.config.mjs` 的檔案。**在 GitHub 上修改檔案的方法**（之後也會用到）：
+這一步要修改一個叫 `site.config.mjs` 的檔案。先學會**在 GitHub 上修改檔案的方法**，之後也會用到：
 
-1. 回到 repo 首頁（按頁面左上角的 repo 名稱），在檔案列表中按檔案名稱打開它。
-2. 按檔案內容右上角的**鉛筆圖示**（Edit this file）。
-3. 直接在畫面上修改文字。
-4. 改完按右上角綠色的 **Commit changes...**，跳出視窗後再按一次 **Commit changes**。
+1. 回到 repo 首頁（按頁面左上角的 repo 名稱），在檔案列表中按檔案名稱，打開那個檔案。
+2. 按檔案內容右上角的**鉛筆圖示 ✏️**（Edit this file）。
+3. 直接在畫面上修改文字，就像在記事本裡打字一樣。
+4. 改完後，按右上角綠色的 **Commit changes...**。
+5. 會跳出一個小視窗：
+   - 上面的 Commit message 是這次修改的說明，**不用改**。
+   - 下面要選 **Commit directly to the `main` branch**，這是預設選項。⚠️ **不要選「Create a new branch」**，選了網站就不會更新。
+6. 按視窗裡綠色的 **Commit changes**。
 
-打開 `site.config.mjs`，只要改**單引號 `' '` 裡面的文字**，其他符號都不要動：
+✅ 做完你會看到：檔案內容已經是你改過的樣子。
+
+現在打開 `site.config.mjs`。**只改單引號 `' '` 裡面的文字**，單引號本身、逗號、冒號都不要刪掉：
 
 | 找到這一行 | 改成什麼 | 例如 |
 | --- | --- | --- |
-| `name: '○○老師的○○課'` | 你的網站名稱 | `name: '王老師的數學課'` |
-| `description: '○○課程教材網站'` | 一句話介紹網站 | `description: '國中數學課程教材網站'` |
-| `tagline: '這裡收錄…'` | 首頁大標題下面的一句話 | 可以不改 |
-| `footer: '僅供本班學生課程學習使用'` | 每頁最下面的文字 | 可以不改 |
-| `owner: 'your-github-account'` | 步驟 1 的 Username | `owner: 'wang-teacher'` |
-| `repo: 'teaching-site'` | 步驟 2 的 Repository name，**大小寫要完全一樣** | `repo: 'my-class'` |
+| `name: '○○老師的○○課',` | 你的網站名稱 | `name: '王老師的數學課',` |
+| `description: '○○課程教材網站',` | 一句話介紹網站 | `description: '國中數學課程教材網站',` |
+| `tagline: '這裡收錄…',` | 首頁大標題下面的一句話 | 可以不改 |
+| `footer: '僅供本班學生課程學習使用',` | 每頁最下面的文字 | 可以不改 |
+| `owner: 'your-github-account',` | 步驟 1 的 Username | `owner: 'wang-teacher',` |
+| `repo: 'teaching-site',` | 步驟 2 的 Repository name，**大小寫要完全一樣** | `repo: 'my-class',` |
 
-接著是**任教班級**，找到這一段：
+同一個檔案往下捲，接著改**任教班級**，找到這一段：
 
 ```js
 export const TAUGHT_CLASSES = {
@@ -97,9 +117,9 @@ export const TAUGHT_CLASSES = {
 };
 ```
 
-- 每一行是一個年級：冒號前面是年級（國小 1～6、國中 7～9），中括號裡是班號。
-- **班號一律寫兩位數，用單引號包起來，中間用逗號隔開**，例如 5 班寫 `'05'`、12 班寫 `'12'`。
-- 例如這學期教 7 年級 1～4 班和 9 年級 2 班：
+- 每一行是一個年級：冒號前面是年級（國小 1～6、國中 7～9），中括號裡面是班號。
+- **班號一律寫兩位數，用單引號包起來，中間用逗號隔開**：5 班寫 `'05'`，12 班寫 `'12'`。
+- 例如這學期教 7 年級 1～4 班和 9 年級 2 班，就改成：
 
 ```js
 export const TAUGHT_CLASSES = {
@@ -108,53 +128,68 @@ export const TAUGHT_CLASSES = {
 };
 ```
 
-改完按 **Commit changes** 存檔。
+全部改完，照上面的方法按 **Commit changes** 存檔。
 
 ### 步驟 5：設定老師密碼
 
-1. 回到 repo 首頁，依序點資料夾 `src` → `scripts` → 檔案 `classPasswords.js`。
-2. 按鉛筆圖示編輯，找到這一行：
+1. 回到 repo 首頁，依序點資料夾 `src` → `scripts`，再點檔案 `classPasswords.js`。
+2. 按鉛筆圖示 ✏️，找到這一行：
    ```js
    export const TEACHER_PASSWORD = 'change-me';
    ```
-3. 把 `change-me` 改成你自己的密碼（建議用英文和數字），例如 `'wang2026math'`。
-4. 按 **Commit changes** 存檔。
+3. 把 `change-me` 改成你自己的密碼（建議用英文和數字），例如 `'wang2026math'`。單引號要留著。
+4. 按 **Commit changes** 存檔（記得選 Commit directly to the `main` branch）。
 
 > ⚠️ **這個 repo 是公開的，懂程式的人看得到這個密碼。** 老師密碼只是用來擋住學生，請不要用你其他帳號在用的密碼。
 
 ### 步驟 6：等網站上線
 
-1. 在 repo 頁面上方按 **Actions**。
-2. 最上面那一筆會顯示黃色圓圈（正在處理），等 1～3 分鐘變成**綠色勾勾**就完成了。
-3. 回到 **Settings** → **Pages**，上面會寫 **Your site is live at**，後面就是你的網址，按 **Visit site** 打開。
+1. 在 repo 頁面上方，按 **Actions**。
+2. 列表最上面是你剛剛的存檔，前面會先顯示黃色圓圈 🟡（正在處理）。
+3. 等它變成**綠色勾勾 ✅**，通常 1～3 分鐘，最多可能要 10 分鐘。
+   - 如果變成紅色叉叉 ❌：通常是步驟 4 或 5 改檔案時，不小心刪掉了單引號或逗號。回去檢查剛剛改的地方，改好再存檔一次。
+4. 回到 **Settings** → **Pages**，最上面會寫 **Your site is live at**，後面就是你的網址。按 **Visit site** 打開網站。
 
-網址的格式是：`https://你的Username.github.io/你的repo名稱/`，例如 `https://wang-teacher.github.io/my-class/`。**把它加入書籤**。
+網址的格式是：`https://你的Username.github.io/你的repo名稱/`，例如 `https://wang-teacher.github.io/my-class/`。**把它加入書籤**，也可以貼到 Google Classroom 給學生。
+
+✅ 做完你會看到：寫著「請先選擇班級」的網頁。
 
 ### 步驟 7：用老師密碼進站看看
 
-1. 打開網站，會看到「請先選擇班級」的畫面。學生只要選年級和班級，按 **進入網站** 就能進去。
-2. **老師不用選年級和班級**，按下方的 **老師登入**，輸入步驟 5 的老師密碼，按 **進入網站**。
-3. 右上角顯示「老師模式（顯示全部內容）」就成功了。老師模式看得到所有班級的內容，也看得到還沒公開的講義。
+1. 學生只要選年級和班級，按 **進入網站** 就能進去。
+2. **老師不用選年級和班級**：按下方的 **老師登入**，輸入步驟 5 的老師密碼，再按 **進入網站**。
 
-網站裡已經有三篇示範講義和一筆示範作品，可以先點進去看看長什麼樣子，之後再用後台改掉或刪掉。
+✅ 做完你會看到：右上角寫著「老師模式（顯示全部內容）」，首頁最上面是你的網站名稱。
+
+老師模式看得到所有班級的內容，也看得到還沒公開的講義。網站裡已經有三篇示範講義和一筆示範作品，可以先點進去看看，之後再用後台改掉或刪掉。
+
+**到這裡網站就架好了！** 🎉
 
 ---
 
 ## 第二部分：設定老師後台（只要做一次）
 
-後台的網址是你的網站網址後面加上 `admin/`，例如 `https://wang-teacher.github.io/my-class/admin/`，也建議加入書籤。
+後台的網址是你的網站網址後面加上 `admin/`，例如 `https://wang-teacher.github.io/my-class/admin/`，也建議加入書籤。打開後輸入老師密碼。
 
-進入後台要輸入老師密碼。**第一次使用要先申請一組「GitHub 通行碼」（Token）**，後台才能幫你把講義存到 GitHub：
+第一次使用後台，要先申請一組「GitHub 通行碼」（Token），後台才能幫你把講義存到 GitHub。這組通行碼**只會顯示一次**，請照著做完再關視窗：
 
-1. 在後台頁面上，按 **Fine-grained personal access tokens** 這個連結（會開啟 GitHub 頁面，如果要求登入就登入）。
+1. 在後台頁面上，按 **Fine-grained personal access tokens** 這個連結。會開啟 GitHub 的頁面，如果要求登入就登入。
+   - 如果沒有直接進到建立頁面：按 GitHub 右上角的頭像 → **Settings** → 左邊選單最下面的 **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**。
 2. **Token name**：隨便取一個名字，例如 `課程網站後台`。
-3. **Expiration**（有效期限）：選最長的選項（或選 Custom 自訂一年後的日期）。到期後要重新申請一組，方法一樣。
-4. **Repository access**：選 **Only select repositories**，在下拉選單選你的網站 repo。
-5. **Permissions**：按 **Add permissions**（或在 Repository permissions 裡找），找到 **Contents**，把權限改成 **Read and write**。其他權限都不要動。
-6. 按最下面的 **Generate token**，畫面上會出現一串 `github_pat_` 開頭的文字。
-7. 按旁邊的複製圖示，**回到後台，貼到 Personal Access Token 欄位，按「儲存 Token」**。
+3. **Expiration**（有效期限）：
+   - 有 **No expiration**（不會過期）就選它。
+   - 沒有的話選最長的期限，或選 **Custom** 自訂一年後的日期。到期後照這些步驟再申請一組即可。
+4. **Repository access**：選 **Only select repositories**，再從下拉選單選你的網站 repo（例如 `my-class`）。
+5. **Permissions**：找到 **Repository permissions** 裡的 **Contents**（有些畫面要先按 **Add permissions** 才會出現），把它從 No access 改成 **Read and write**。
+   - 其他權限都不要動。如果 **Metadata** 自動變成 Read-only，那是正常的。
+6. 按最下面綠色的 **Generate token**。如果跳出確認視窗，再按一次。
+7. 畫面上會出現一串 `github_pat_` 開頭的長文字，這就是通行碼。**按旁邊的複製圖示** 📋。
+   - ⚠️ 離開這個頁面之後就再也看不到了。如果不小心關掉，刪掉這組再重新申請一組即可。
+8. 回到後台，貼到 **Personal Access Token** 欄位，按 **儲存 Token**。
 
-> 這組 Token 等於是你網站的鑰匙：**只存在這台電腦的瀏覽器裡，不要傳給別人**。換一台電腦用後台時，要再申請一組新的貼上。
+✅ 做完你會看到：按上方的「講義」分頁，「講義列表」裡出現三篇示範講義。
+
+> 這組通行碼等於是你網站的鑰匙：**只存在這台電腦的瀏覽器裡，不要傳給別人**。換一台電腦使用後台時，要再申請一組新的貼上。
 
 ---
 
@@ -180,7 +215,9 @@ export const TAUGHT_CLASSES = {
 | 嵌入連結 | 想放 Google 表單、文件、Scratch、Canva 就按 **+ 新增嵌入連結**（見下方「怎麼取得嵌入連結」） |
 | 內文 | 講義內容，下方會即時預覽排版結果（寫法見下方「內文怎麼寫」） |
 
-3. 按最下面的 **儲存並發布**。出現「已送出，網站正在重新部署」就成功了，**等 1～3 分鐘**，重新整理網站就會看到。
+3. 按最下面的 **儲存並發布**。
+
+✅ 做完你會看到：「已送出，網站正在重新部署」。等 1～3 分鐘（最多 10 分鐘），重新整理網站就會看到新講義。
 
 ### 修改或刪除講義
 
@@ -264,7 +301,9 @@ export const TAUGHT_CLASSES = {
 步驟 4 的 `owner` 或 `repo` 填錯了，或是申請 Token 時沒有選到這個 repo。
 
 **存檔後網站沒有改變**
-等 3 分鐘後重新整理。還是沒變的話，到 repo 的 **Actions** 看最新一筆：紅色叉叉代表出錯了，通常是剛剛改的檔案打錯符號（例如少了單引號或逗號）。回去檢查剛剛改的地方。
+- 先等 3～10 分鐘後重新整理。
+- 還是沒變，到 repo 的 **Actions** 看最新一筆：紅色叉叉代表出錯了，通常是剛剛改的檔案打錯符號（例如少了單引號或逗號），回去檢查剛剛改的地方。
+- 如果 Actions 裡根本沒有新的一筆，或存檔後跳到一個寫著 **Pull request** 的頁面：存檔時選到了「Create a new branch」。在那個頁面按綠色的 **Create pull request**，再按 **Merge pull request** → **Confirm merge**，修改就會生效。下次存檔記得選 **Commit directly to the `main` branch**。
 
 **後台按「儲存並發布」出現「儲存失敗（HTTP 401）」**
 Token 過期或貼錯了，照第二部分重新申請一組貼上。
