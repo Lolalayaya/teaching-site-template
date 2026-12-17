@@ -11,7 +11,7 @@
 - **學生作品、課堂規則、評分標準**頁面。
 - **老師後台**：在網頁上填表就能新增講義，不用碰任何程式碼。
 - **密室逃脫範例**：一個闖關小遊戲，可以直接拿來用。
-- **5 組配色**可以選，每組都有淺色和深色模式。
+- **4 組配色**可以選，每組都有淺色和深色模式。
 - **可以請 AI 幫忙**：附上現成的提示詞，貼到 ChatGPT、Gemini 或 Claude 就能幫你改設定、把 Word 教材變成講義。
 
 ## 畫面預覽
@@ -21,7 +21,7 @@
 | ![進站選班級](docs/screenshots/gate.png) | ![首頁](docs/screenshots/home.png) |
 | **講義頁** | **老師後台：填表新增講義** |
 | ![講義頁](docs/screenshots/lecture.png) | ![老師後台](docs/screenshots/admin.png) |
-| **密室逃脫範例** | **5 組配色（上淺色、下深色）** |
+| **密室逃脫範例** | **4 組配色（上淺色、下深色）** |
 | ![密室逃脫](docs/screenshots/escape-room.png) | ![配色](docs/screenshots/themes.png) |
 
 ---
@@ -111,7 +111,7 @@
 | `footer: '僅供本班學生課程學習使用',` | 每頁最下面的文字 | 可以不改 |
 | `owner: 'your-github-account',` | 步驟 1 的 Username | `owner: 'wang-teacher',` |
 | `repo: 'teaching-site',` | 步驟 2 的 Repository name，**大小寫要完全一樣** | `repo: 'my-class',` |
-| `export const THEME = 'ocean';` | 網站配色，從 `ocean`（海洋藍）、`forest`（森林綠）、`sakura`（櫻花粉）、`sunny`（暖陽橘）、`kraft`（牛皮紙）選一個，樣子見上面「畫面預覽」 | `export const THEME = 'forest';` |
+| `export const THEME = 'slate';` | 網站配色，從 `slate`（黑板・石板黑）、`board`（黑板・教室綠）、`pencil`（鉛筆＋螢光筆）、`map`（舊地圖）選一個，樣子見上面「畫面預覽」 | `export const THEME = 'board';` |
 
 同一個檔案往下捲，接著改**任教班級**，找到這一段：
 
@@ -333,7 +333,7 @@ https://github.com/Lolalayaya/teaching-site-template
 - GitHub Username：（　）
 - repo 名稱：（　）
 - 這學期教的年級和班級：（例如 7 年級 1～4 班、9 年級 2 班）
-- 配色：（ocean 海洋藍／forest 森林綠／sakura 櫻花粉／sunny 暖陽橘／kraft 牛皮紙，選一個）
+- 配色：（slate 黑板・石板黑／board 黑板・教室綠／pencil 鉛筆＋螢光筆／map 舊地圖，選一個）
 
 設定檔：
 （把複製的檔案貼在這裡）

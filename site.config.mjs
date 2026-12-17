@@ -19,11 +19,11 @@ export const SITE = {
 };
 
 // 網站配色，可以選：
-//   'ocean'  海洋藍     'forest' 森林綠     'sakura' 櫻花粉
-//   'sunny'  暖陽橘     'kraft'  牛皮紙＋桑葚紫
+//   'slate'  黑板（石板黑）    'board'  黑板（教室綠）
+//   'pencil' 鉛筆＋螢光筆      'map'    舊地圖
 // 每組都有淺色和深色兩套，學生可以用網站右上角的按鈕切換。
 // 想自訂顏色，見 src/styles/themes.mjs 最上面的說明。
-export const THEME = 'ocean';
+export const THEME = 'slate';
 
 // GitHub 帳號與 repo：決定網站網址，也決定老師後台要把內容存到哪裡。
 // 網站網址會是 https://<owner>.github.io/<repo>/

@@ -6,7 +6,7 @@
    這裡只放跟配色無關、或每組配色共用的設定。 */
 :root {
   color-scheme: light dark;
-  --color-muted: color-mix(in oklch, var(--color-ink) 60%, var(--color-paper) 40%);
+  --color-muted: color-mix(in oklch, var(--color-ink) 68%, var(--color-paper) 32%);
 
   --color-correct: #15803d;
   --color-correct-bg: #f0fdf4;
